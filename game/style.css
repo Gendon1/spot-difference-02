@@ -1,0 +1,180 @@
+/* Twin Worlds Atlas — layout and chrome. The pictures themselves are canvas art. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  background:
+    radial-gradient(900px 480px at 12% -10%, rgba(255, 122, 89, .55), transparent 60%),
+    radial-gradient(900px 520px at 88% -12%, rgba(64, 196, 255, .5), transparent 60%),
+    radial-gradient(1100px 700px at 50% 115%, rgba(124, 77, 255, .55), transparent 62%),
+    linear-gradient(160deg, #1b1040 0%, #241457 45%, #0d2b52 100%);
+  color: #fff7e8;
+  overflow: hidden;
+}
+#app {
+  height: 100vh; max-width: 1320px; margin: 0 auto;
+  padding: 10px 16px 8px; display: flex; flex-direction: column; gap: 8px;
+}
+
+/* ---------- header ---------- */
+#topbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+#brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+#brandMark { position: relative; width: 52px; height: 40px; flex: none; }
+.orb { position: absolute; top: 4px; width: 32px; height: 32px; border-radius: 50%; border: 3px solid #fff3d6; }
+.orbA { left: 0; background: radial-gradient(circle at 35% 32%, #ffe29a, #ff7a59 62%, #d63d6e); }
+.orbB { right: 0; background: radial-gradient(circle at 35% 32%, #b8f3ff, #2fb9e8 58%, #2753c9); }
+#brand h1 {
+  font-size: 30px; line-height: 1; letter-spacing: .4px; white-space: nowrap;
+  background: linear-gradient(90deg, #ffe29a, #ffb35c 40%, #7ee0ff);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(0,0,0,.35));
+}
+#brand p { font-size: 13px; font-weight: 700; color: #cfd8ff; margin-top: 3px; letter-spacing: .6px; text-transform: uppercase; }
+#hud { display: flex; gap: 8px; flex: none; }
+.chip {
+  background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.06));
+  border: 2px solid rgba(255, 226, 154, .55); border-radius: 14px;
+  padding: 5px 12px 6px; text-align: center; min-width: 74px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.chipLabel { display: block; font-size: 10px; font-weight: 800; letter-spacing: 1.6px; color: #ffd98a; text-transform: uppercase; }
+.chip strong { font-size: 19px; line-height: 1.15; color: #ffffff; }
+.chipSub { display: block; font-size: 11px; font-weight: 800; color: #8ef0c1; }
+.chipScene strong { color: #ffe29a; font-size: 17px; }
+.chipFound { border-color: #57e6a9; background: linear-gradient(180deg, rgba(46, 204, 143, .35), rgba(46, 204, 143, .12)); }
+
+/* ---------- atlas strip ---------- */
+#atlasStrip { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; }
+.atlasCell {
+  position: relative; border: 3px solid rgba(255,255,255,.35); border-radius: 12px;
+  overflow: hidden; cursor: pointer; padding: 0; background: #140b33; text-align: left;
+  transition: transform .12s ease, border-color .12s ease;
+}
+.atlasCell:hover { transform: translateY(-2px); border-color: #ffe29a; }
+.atlasCell.active { border-color: #57e6a9; box-shadow: 0 0 0 2px rgba(87,230,169,.5), 0 6px 16px rgba(0,0,0,.4); }
+.atlasCell canvas { display: block; width: 100%; height: 52px; object-fit: cover; }
+.atlasCell .cellName {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 2px 6px;
+  font-size: 11px; font-weight: 800; color: #fff; letter-spacing: .3px;
+  background: linear-gradient(180deg, transparent, rgba(8,4,32,.88) 55%);
+  display: flex; justify-content: space-between; align-items: flex-end;
+}
+.atlasCell .cellDone { color: #57e6a9; font-size: 12px; }
+
+/* ---------- stage ---------- */
+#stage { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 0; }
+.panelWrap {
+  position: relative; flex: 1; max-width: 612px; border-radius: 18px; padding: 7px;
+  background: linear-gradient(150deg, #fff3d6, #ffc46b 45%, #ff8a5c);
+  box-shadow: 0 14px 34px rgba(0,0,0,.5), inset 0 2px 0 rgba(255,255,255,.8);
+}
+#wrapRight { background: linear-gradient(150deg, #d8f6ff, #6fd3ff 45%, #4a7dff); }
+.panelWrap canvas { display: block; width: 100%; height: auto; border-radius: 12px; cursor: crosshair; background: #87ceeb; }
+.panelTag {
+  position: absolute; top: -11px; z-index: 3; padding: 3px 14px; border-radius: 999px;
+  font-size: 12px; font-weight: 900; letter-spacing: 2px; color: #2a1602;
+  border: 2px solid #fff7e8; box-shadow: 0 4px 10px rgba(0,0,0,.4);
+}
+.tagLeft { left: 18px; background: linear-gradient(90deg, #ffd98a, #ff9a5c); }
+.tagRight { right: 18px; background: linear-gradient(90deg, #a8ecff, #5ca8ff); color: #06203d; }
+#vsBadge {
+  flex: none; width: 46px; height: 46px; border-radius: 50%; z-index: 4;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 16px; color: #fff;
+  background: radial-gradient(circle at 35% 30%, #ff9ad5, #e83e8c 60%, #8e2de2);
+  border: 3px solid #fff7e8; box-shadow: 0 8px 20px rgba(0,0,0,.5);
+}
+#magnifier {
+  position: absolute; z-index: 6; pointer-events: none; border-radius: 50%;
+  border: 6px solid #ffe29a; box-shadow: 0 16px 40px rgba(0,0,0,.6), inset 0 0 0 3px rgba(42,22,2,.55);
+  background: #000;
+}
+#toast {
+  position: absolute; z-index: 7; left: 50%; top: 14px; transform: translateX(-50%);
+  padding: 8px 22px; border-radius: 999px; font-size: 17px; font-weight: 900; letter-spacing: .4px;
+  color: #123d24; background: linear-gradient(90deg, #a8ffc9, #57e6a9);
+  border: 3px solid #eafff2; box-shadow: 0 10px 26px rgba(0,0,0,.45); pointer-events: none;
+}
+#toast.bad { color: #5c0d1e; background: linear-gradient(90deg, #ffc2c2, #ff7a7a); border-color: #ffe9e9; }
+.shake { animation: shakeX .38s ease; }
+@keyframes shakeX {
+  0%, 100% { transform: translateX(0); } 20% { transform: translateX(-9px); }
+  40% { transform: translateX(8px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(4px); }
+}
+
+/* ---------- footer controls ---------- */
+#controls { display: flex; align-items: center; gap: 18px; }
+.btnRow { display: flex; gap: 8px; }
+button {
+  font-family: inherit; font-size: 14px; font-weight: 800; color: #2a1602; cursor: pointer;
+  padding: 8px 16px; border-radius: 999px; border: 2px solid #fff3d6;
+  background: linear-gradient(180deg, #ffe9b0, #ffb35c);
+  box-shadow: 0 5px 0 #b96a1e, 0 8px 16px rgba(0,0,0,.35);
+  transition: transform .08s ease, filter .12s ease;
+}
+button:hover { filter: brightness(1.07); transform: translateY(-1px); }
+button:active { transform: translateY(3px); box-shadow: 0 2px 0 #b96a1e; }
+button.on { background: linear-gradient(180deg, #a8ffc9, #2ecc8f); box-shadow: 0 5px 0 #177a52, 0 8px 16px rgba(0,0,0,.35); }
+button kbd {
+  font-family: inherit; font-size: 11px; background: rgba(42,22,2,.85); color: #ffe29a;
+  border-radius: 5px; padding: 1px 6px; margin-left: 4px;
+}
+#campaign { flex: 1; display: flex; align-items: center; gap: 10px; min-width: 0; }
+#campaignBar {
+  flex: 1; height: 16px; border-radius: 999px; overflow: hidden;
+  background: rgba(255,255,255,.14); border: 2px solid rgba(255,226,154,.6);
+}
+#campaignFill {
+  height: 100%; width: 0%;
+  background: repeating-linear-gradient(45deg, #57e6a9 0 14px, #2fb9e8 14px 28px, #ffb35c 28px 42px);
+  transition: width .4s ease;
+}
+#campaignText { font-size: 13px; font-weight: 800; color: #ffe29a; white-space: nowrap; }
+#keysHelp { font-size: 12px; font-weight: 700; color: #aebfff; white-space: nowrap; }
+
+/* ---------- overlays ---------- */
+.overlay {
+  position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center;
+  background: rgba(10, 5, 38, .72); backdrop-filter: blur(3px);
+}
+.overlay[hidden] { display: none; }
+.overlayCard {
+  width: min(1060px, 94vw); max-height: 94vh; overflow: auto; border-radius: 24px; padding: 22px 26px;
+  background: linear-gradient(165deg, #2c1660, #173a6e 70%, #0d4d5c);
+  border: 3px solid #ffe29a; box-shadow: 0 30px 80px rgba(0,0,0,.65); text-align: center;
+}
+.overlayCard h2 { font-size: 34px; color: #ffe29a; letter-spacing: .4px; }
+.overlaySub { color: #cfd8ff; font-weight: 700; margin: 6px 0 16px; }
+#atlasGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+.atlasCardCell {
+  border: 3px solid rgba(255,255,255,.4); border-radius: 16px; overflow: hidden; cursor: pointer;
+  background: #140b33; padding: 0; color: #fff; text-align: left;
+  box-shadow: 0 10px 24px rgba(0,0,0,.45); transition: transform .12s ease, border-color .12s ease;
+}
+.atlasCardCell:hover { transform: translateY(-3px) scale(1.015); border-color: #ffe29a; }
+.atlasCardCell canvas { display: block; width: 100%; height: 142px; object-fit: cover; }
+.atlasCardCell .cardMeta { padding: 7px 12px 8px; display: flex; justify-content: space-between; align-items: center; }
+.atlasCardCell .cardName { font-size: 16px; font-weight: 900; }
+.atlasCardCell .cardSub { font-size: 12px; font-weight: 700; color: #aebfff; }
+.atlasCardCell .cardBadge {
+  font-size: 12px; font-weight: 900; padding: 3px 10px; border-radius: 999px;
+  background: rgba(255,255,255,.14); color: #ffe29a; white-space: nowrap;
+}
+.atlasCardCell .cardBadge.done { background: #2ecc8f; color: #07331f; }
+.primaryBtn { font-size: 16px; padding: 11px 28px; background: linear-gradient(180deg, #a8ffc9, #2ecc8f); box-shadow: 0 5px 0 #177a52, 0 8px 16px rgba(0,0,0,.35); }
+.completeCard { width: min(560px, 94vw); padding: 30px 34px; }
+#completeBadge {
+  display: inline-block; padding: 5px 18px; border-radius: 999px; margin-bottom: 12px;
+  font-size: 13px; font-weight: 900; letter-spacing: 3px; color: #07331f;
+  background: linear-gradient(90deg, #a8ffc9, #57e6a9); border: 2px solid #eafff2;
+}
+#completeStats { font-size: 18px; font-weight: 800; color: #e8eeff; margin-top: 8px; line-height: 1.5; }
+#completeStars { font-size: 44px; color: #ffd23e; letter-spacing: 10px; margin: 10px 0 18px; text-shadow: 0 4px 0 rgba(0,0,0,.4); }
+.centerRow { justify-content: center; }
+@media (max-width: 1400px) {
+  #keysHelp { display: none; }
+}
+@media (max-width: 980px) {
+  #brand h1 { font-size: 22px; }
+  .chip { min-width: 60px; padding: 4px 8px; }
+}

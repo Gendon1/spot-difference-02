@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Worlds Atlas — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="brandMark" aria-hidden="true"><span class="orb orbA"></span><span class="orb orbB"></span></div>
+      <div>
+        <h1>Twin Worlds Atlas</h1>
+        <p>Spot the Difference &middot; 8 worlds &middot; 80 differences</p>
+      </div>
+    </div>
+    <div id="hud" role="status" aria-label="Game status">
+      <div class="chip chipScene"><span class="chipLabel">World</span><strong id="hudScene">Harbor Dawn</strong></div>
+      <div class="chip chipFound"><span class="chipLabel">Found</span><strong id="hudFound">0 / 10</strong><span id="hudLeft" class="chipSub">10 left</span></div>
+      <div class="chip"><span class="chipLabel">Score</span><strong id="hudScore">0</strong></div>
+      <div class="chip"><span class="chipLabel">Streak</span><strong id="hudStreak">x0</strong></div>
+      <div class="chip"><span class="chipLabel">Time</span><strong id="hudTime">0:00</strong></div>
+      <div class="chip"><span class="chipLabel">Hints</span><strong id="hudHints">3</strong></div>
+    </div>
+  </header>
+
+  <nav id="atlasStrip" aria-label="World atlas"></nav>
+
+  <main id="stage">
+    <section class="panelWrap" id="wrapLeft">
+      <div class="panelTag tagLeft">LEFT WORLD</div>
+      <canvas id="panelLeft" width="800" height="600" aria-label="Left picture"></canvas>
+    </section>
+    <div id="vsBadge" aria-hidden="true">VS</div>
+    <section class="panelWrap" id="wrapRight">
+      <div class="panelTag tagRight">RIGHT WORLD</div>
+      <canvas id="panelRight" width="800" height="600" aria-label="Right picture"></canvas>
+    </section>
+    <canvas id="magnifier" width="220" height="220" hidden></canvas>
+    <div id="toast" hidden></div>
+  </main>
+
+  <footer id="controls">
+    <div class="btnRow">
+      <button id="btnHint" type="button">Hint <kbd>H</kbd></button>
+      <button id="btnMagnifier" type="button">Magnifier <kbd>M</kbd></button>
+      <button id="btnAtlas" type="button">Atlas <kbd>Esc</kbd></button>
+      <button id="btnRestart" type="button">Restart world</button>
+      <button id="btnNext" type="button">Next world <kbd>N</kbd></button>
+    </div>
+    <div id="campaign">
+      <div id="campaignBar"><div id="campaignFill"></div></div>
+      <span id="campaignText">Campaign 0 / 80 differences</span>
+    </div>
+    <p id="keysHelp">Click either picture &middot; Arrows / WASD move reticle &middot; Enter guesses &middot; 1&ndash;8 jump world</p>
+  </footer>
+</div>
+
+<div id="atlasOverlay" class="overlay" hidden>
+  <div class="overlayCard atlasCard">
+    <h2>World Atlas</h2>
+    <p class="overlaySub">Eight twin worlds, ten differences hiding in each. Pick a world to play.</p>
+    <div id="atlasGrid"></div>
+    <button id="btnCloseAtlas" type="button" class="primaryBtn">Back to the hunt</button>
+  </div>
+</div>
+
+<div id="completeOverlay" class="overlay" hidden>
+  <div class="overlayCard completeCard">
+    <div id="completeBadge">WORLD COMPLETE</div>
+    <h2 id="completeTitle">Harbor Dawn cleared!</h2>
+    <p id="completeStats">10 / 10 differences found</p>
+    <div id="completeStars" aria-hidden="true">&#9733;&#9733;&#9733;</div>
+    <div class="btnRow centerRow">
+      <button id="btnCompleteNext" type="button" class="primaryBtn">Next world</button>
+      <button id="btnCompleteAtlas" type="button">Open atlas</button>
+    </div>
+  </div>
+</div>
+
+<script src="src/art-helpers.js"></script>
+<script src="src/scenes-coast.js"></script>
+<script src="src/scenes-land.js"></script>
+<script src="src/scenes-warm.js"></script>
+<script src="src/scenes-city.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
